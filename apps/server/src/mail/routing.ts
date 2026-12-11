@@ -1,7 +1,6 @@
 import * as Alchemy from "alchemy";
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Output from "alchemy/Output";
-import { packEnvValue } from "alchemy/RuntimeContext";
 import { Array as EffectArray, Config, Context, Effect } from "effect";
 import { currentSite, rootDomain, stageKeepsData, stageSendsMail } from "../site.ts";
 import { EmailRoutingDomain } from "./receiving-domain.ts";
@@ -77,14 +76,9 @@ export const mailDomainResources = Effect.gen(function* () {
     outputs.push(zoneId.pipe(Output.map((id) => ({ ...domain, zoneId: id }))));
   }
   return DeploymentMailDomains.of({
-    // Explicit env strings bypass RuntimeContext.set. Pack JSON strings so runtime get
-    // preserves them as strings for Config's JSON schema instead of reinterpreting an array.
-    domainsJson: Output.all(...outputs).pipe(
-      Output.map((domains) => packEnvValue(JSON.stringify(domains))),
-    ),
-    legacySeedsJson: Output.all(...seeds).pipe(
-      Output.map((rules) => packEnvValue(JSON.stringify(rules))),
-    ),
+    // The Worker's Config reads env strings verbatim, so its JSON schema parses these.
+    domainsJson: Output.all(...outputs).pipe(Output.map((domains) => JSON.stringify(domains))),
+    legacySeedsJson: Output.all(...seeds).pipe(Output.map((rules) => JSON.stringify(rules))),
     legacyZone,
   });
 });

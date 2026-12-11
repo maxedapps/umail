@@ -10,30 +10,30 @@
     "test:browser": "vitest run --config vitest.browser.config.ts"
   },
   "dependencies": {
-    "@alchemy.run/better-auth": "2.0.0-beta.85",
+    "@alchemy.run/better-auth": "2.0.0-beta.88",
     "@better-auth/mcp": "1.7.7",
     "@better-auth/oauth-provider": "1.7.7",
-    "@distilled.cloud/cloudflare": "1.0.0-rc.18",
+    "@distilled.cloud/cloudflare": "1.0.0-rc.23",
     "@modelcontextprotocol/server": "2.3.1",
     "@types/hast": "3.0.5",
     "@umail/api-contract": "workspace:*",
     "better-auth": "1.7.7",
     "css-tree": "3.2.1",
-    "effect": "4.1.2",
+    "effect": "4.2.1",
     "hast-util-from-parse5": "8.0.3",
     "hast-util-to-html": "9.0.5",
     "parse5": "8.0.1",
     "postal-mime": "4.0.5"
   },
   "devDependencies": {
-    "@alchemy.run/cloudflare": "2.0.0-beta.85",
-    "@alchemy.run/domain": "2.0.0-beta.85",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/domain": "2.0.0-beta.88",
     "@cloudflare/vitest-plugin": "1.5.1",
     "@cloudflare/workers-types": "5.20261026.1",
     "@modelcontextprotocol/client": "2.3.1",
     "@types/css-tree": "3.2.0",
     "@vitest/browser-playwright": "5.1.0",
-    "alchemy": "2.0.0-beta.85",
+    "alchemy": "2.0.0-beta.88",
     "playwright": "1.64.0",
     "vitest": "5.1.0"
   }

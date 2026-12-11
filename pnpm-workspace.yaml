@@ -25,3 +25,13 @@ overrides:
 patchedDependencies:
   "@better-auth/oauth-provider@1.7.7": patches/@better-auth__oauth-provider@1.7.7.patch
   postal-mime@4.0.5: patches/postal-mime@4.0.5.patch
+# Alchemy beta.88 pins @distilled.cloud/* rc.23, which still peers effect ~4.1.7 while Alchemy needs 4.2.
+peerDependencyRules:
+  allowedVersions:
+    "@distilled.cloud/acme>effect": "4.2"
+    "@distilled.cloud/aws>effect": "4.2"
+    "@distilled.cloud/aws4signer>effect": "4.2"
+    "@distilled.cloud/cloudflare>effect": "4.2"
+    "@distilled.cloud/core>effect": "4.2"
+    "@distilled.cloud/iceberg>effect": "4.2"
+    "@distilled.cloud/s3>effect": "4.2"

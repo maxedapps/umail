@@ -63,6 +63,10 @@ export const application = Effect.gen(function* () {
   }),
 );
 
+// umail's own state store (agent-setup ADR 0053): an Alchemy bump that raises a store's version then
+// upgrades only this repo's store, never the account's default one.
+export const stateStore = Cloudflare.state({ workerName: "umail-state" });
+
 // Alchemy needs the stack name as a string at import, before it installs its ConfigProvider. It comes
 // from the environment alone (`agents run` fills it from the vault), keeping blanks: Alchemy's
 // provider drops them, which would let a blank fall back to the default installation.
@@ -80,7 +84,7 @@ export default Alchemy.Stack(
       LegacyCatchAllProvider,
       LegacySeedRuleProvider,
     ).pipe(Layer.provideMerge(Cloudflare.providers())),
-    state: Cloudflare.state(),
+    state: stateStore,
   },
   application,
 );

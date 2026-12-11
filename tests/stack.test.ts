@@ -8,7 +8,6 @@ import * as Resource from "alchemy/Resource";
 import { Stack, type StackSpec } from "alchemy/Stack";
 import { Stage } from "alchemy/Stage";
 import * as Cloudflare from "@alchemy.run/cloudflare";
-import { unpackEnvValue } from "alchemy/RuntimeContext";
 import { InMemoryService, State } from "alchemy/State";
 import { describe, expect, it } from "@effect/vitest";
 import { evaluateApplication, requireWorker, resolveGraphValue } from "./stack-fixture.ts";
@@ -185,7 +184,7 @@ describe("application resource graph", () => {
       expect(stack.resources).not.toHaveProperty("MailRouting");
       const app = requireWorker(stack, "App");
       const env = yield* resolveGraphValue(app.Props.env);
-      expect(unpackEnvValue(String(env?.UMAIL_RESOLVED_MAIL_DOMAINS))).toBe(
+      expect(env?.UMAIL_RESOLVED_MAIL_DOMAINS).toBe(
         JSON.stringify([
           {
             name: `${stage}-mail.umail.example.com`,

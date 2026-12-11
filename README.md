@@ -60,7 +60,7 @@ pnpm deploy:stage --stage prod --profile default --dry-run --no-input
 pnpm deploy:stage --stage prod --profile default
 ```
 
-`deploy:stage` reads the `prod` vault for the `prod` stage and the `dev` vault for every other stage. Review the plan before confirming. The first deployment may also prompt to create Alchemy's shared state store. For a named profile, replace `default` consistently.
+`deploy:stage` reads the `prod` vault for the `prod` stage and the `dev` vault for every other stage. Review the plan before confirming. The first deployment may also prompt to create umail's own state store, `umail-state`. For a named profile, replace `default` consistently.
 
 Open `https://mail.example.com/login` and sign in; you land on `/mail`. Check Cloudflare's domain/DNS readiness if the hostname is unavailable. **Create a mailbox next,** on `/mailboxes` or with the CLI below: production deployment alone creates no inbox.
 
